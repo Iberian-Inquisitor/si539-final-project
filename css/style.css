@@ -22,6 +22,13 @@
   --font-body: "JetBrains Mono", ui-monospace, monospace;  /* 正文：等宽字体，像游戏菜单 */
 }
 
+/* 窄屏手机（30rem ≈ 480px 以下）：封面缩窄，给右边文字多留空间 */
+@media (max-width: 30rem) {
+  :root {
+    --cover-width: 6rem;     /* 只改变量，用到它的地方会自动跟着变 */
+  }
+}
+
 /* ===== 整页 ===== */
 
 body {

@@ -1,10 +1,15 @@
 // 卡片翻转：点按钮，在「玩家视角」正面和「策划视角」背面之间切换
 
-// 1. 找到页面上所有的翻转按钮（一共 6 个）
+// 1. 找到页面上所有的翻转按钮
 const flipButtons = document.querySelectorAll(".flip-button");
 
 // 2. 对每一个按钮，都装上「被点击时要做的事」
 flipButtons.forEach(function (button) {
+  // 0. 先给按钮补上游戏名：读屏器会念「Designer notes: Limbus Company」，
+  //    而不是 28 个一模一样的「Designer notes」
+  const title = button.closest(".card").querySelector("h2").textContent;
+  button.setAttribute("aria-label", "Designer notes: " + title);
+
   button.addEventListener("click", function () {
     // 3. 找到这个按钮所在的那张卡片
     const card = button.closest(".card");
