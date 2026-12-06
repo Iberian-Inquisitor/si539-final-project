@@ -6,6 +6,7 @@
   --cover-ratio: 2 / 3;      /* 封面高宽比。2 / 3 是 Steam 库封面；13 / 17 接近 PS 盒子 */
   --wall-gap: 1rem;          /* 卡片和卡片之间的缝 */
   --card-gap: 1rem;          /* 卡片里面封面和文字之间的缝 */
+  --flip-time: 0.6s;         /* 翻一次卡片要多久 */
 }
 
 /* ===== 整页 ===== */
@@ -26,14 +27,52 @@ body {
   padding: 0;                                                                           /* 去掉 ul 的左缩进 */
 }
 
-/* ===== 单张卡片：左封面、右信息 ===== */
+/* ===== 单张卡片：上面是会翻的两面，下面是按钮 ===== */
 
 .card {
-  box-sizing: border-box;                            /* 宽高把边框和内边距也算进去，卡片不会撑出格子 */
-  height: 100%;                                      /* 填满格子的高度，同一行的卡片一样高 */
-  border: 2px solid black;                           /* 边框：粗细 样式 颜色 */
-  padding: 1rem;                                     /* 边框和内容之间的空隙 */
-  display: grid;                                     /* 卡片里面也是一个网格 */
+  box-sizing: border-box;              /* 宽高把边框和内边距也算进去，卡片不会撑出格子 */
+  height: 100%;                        /* 填满格子的高度，同一行的卡片一样高 */
+  border: 2px solid black;             /* 边框：粗细 样式 颜色 */
+  padding: 1rem;                       /* 边框和内容之间的空隙 */
+  display: grid;                       /* 卡片分上下两行 */
+  grid-template-rows: 1fr auto;        /* 上行（两面）占满剩余高度，下行（按钮）按自身高度 */
+  gap: var(--card-gap);                /* 两面和按钮之间的缝 */
+  perspective: 1000px;                 /* 翻转时的「镜头距离」，有了它才看得出立体感 */
+}
+
+/* ===== 两面叠放和翻转 ===== */
+
+.card-faces {
+  display: grid;                                /* 用网格把两面放进同一个格子 */
+  transform-style: preserve-3d;                 /* 让两面在 3D 空间里一起转 */
+  transition: transform var(--flip-time) ease;  /* transform 变化时慢慢过渡，而不是瞬间跳过去 */
+}
+
+.card-front,
+.card-back {
+  grid-area: 1 / 1;                    /* 两面都放在第 1 行第 1 列，于是叠在一起 */
+  backface-visibility: hidden;         /* 转到背对屏幕时就看不见，不会和另一面重影 */
+}
+
+.card-back {
+  transform: rotateY(180deg);          /* 背面一开始就是转过去的，背对着屏幕 */
+}
+
+.card.is-flipped .card-faces {
+  transform: rotateY(180deg);          /* 卡片带上 is-flipped 类时整体转 180 度：正面转走，背面转过来 */
+}
+
+/* 用户在系统里开了「减少动态效果」：不播动画，直接换面 */
+@media (prefers-reduced-motion: reduce) {
+  .card-faces {
+    transition: none;
+  }
+}
+
+/* ===== 正面：左封面、右信息 ===== */
+
+.card-front {
+  display: grid;                                     /* 正面里面又是一个网格 */
   grid-template-columns: var(--cover-width) 1fr;     /* 两列：左边封面宽 --cover-width，右边信息占剩下的 */
   gap: var(--card-gap);                              /* 封面和信息之间的缝 */
   align-items: start;                                /* 两栏都贴着顶部对齐 */
@@ -46,10 +85,32 @@ body {
   object-fit: cover;                   /* 图片比例不对时裁掉多余部分，不会被压扁 */
 }
 
-.card-info h2 {
-  margin-top: 0;                       /* 去掉标题上方的默认空隙，和封面顶部对齐 */
+.card-info h2,
+.card-back h3 {
+  margin-top: 0;                       /* 去掉标题上方的默认空隙 */
 }
 
 .card-tags {
   font-size: 0.875rem;                 /* 标签文字比正文小一点 */
+}
+
+/* ===== 翻转按钮 ===== */
+
+.flip-button {
+  justify-self: start;                 /* 按钮靠左，不拉满整行 */
+  padding: 0.5rem 1rem;                /* 上下 0.5rem，左右 1rem */
+  border: 2px solid black;
+  background: white;
+  font: inherit;                       /* 按钮默认字体很小，改成和页面一样 */
+  cursor: pointer;                     /* 鼠标移上去变成小手 */
+}
+
+.flip-button[aria-pressed="true"] {
+  background: black;                   /* 按下状态（正在看背面）：黑底白字 */
+  color: white;
+}
+
+.flip-button:focus-visible {
+  outline: 3px solid blue;             /* 用键盘 Tab 到按钮时，显示一圈明显的蓝框 */
+  outline-offset: 2px;
 }

@@ -20,71 +20,152 @@
     <ul class="game-list">
 
       <li>
-        <!-- article：一张能单独成立的游戏卡片，里面分左右两栏 -->
+        <!-- article：一张能单独成立的游戏卡片 -->
         <article class="card">
-          <!-- 左栏：封面。alt 留空，因为右栏标题已经写了游戏名，读屏器不用再念一遍 -->
-          <img class="card-cover" src="images/cover-placeholder.svg" alt="">
-          <!-- 右栏：类型和一句话 hook -->
-          <div class="card-info">
-            <h2>Game 1</h2>
-            <p class="card-tags">Roguelike · Deckbuilder</p>
-            <p class="card-hook">The moment that hooked me: placeholder.</p>
+          <!-- 两个面叠在一起的容器，翻转时转的就是它 -->
+          <div class="card-faces">
+            <!-- 正面：玩家视角。左封面，右信息 -->
+            <div class="card-front">
+              <!-- alt 留空，因为右边标题已经写了游戏名，读屏器不用再念一遍 -->
+              <img class="card-cover" src="images/cover-placeholder.svg" alt="">
+              <div class="card-info">
+                <h2>Game 1</h2>
+                <p class="card-tags">Roguelike · Deckbuilder</p>
+                <p class="card-hook">The moment that hooked me: placeholder.</p>
+              </div>
+            </div>
+            <!-- 背面：策划视角。inert = 一开始看不见，键盘和读屏器也进不去 -->
+            <div class="card-back" inert>
+              <h3>Designer notes</h3>
+              <ul>
+                <li>System observation: placeholder.</li>
+                <li>System observation: placeholder.</li>
+              </ul>
+              <p><strong>What I'd steal:</strong> placeholder.</p>
+            </div>
           </div>
+          <!-- 翻转按钮：不跟着卡片转，一直在卡片底部。aria-pressed 告诉读屏器它现在是否按下 -->
+          <button class="flip-button" type="button" aria-pressed="false">Designer notes</button>
         </article>
       </li>
 
       <li>
         <article class="card">
-          <img class="card-cover" src="images/cover-placeholder.svg" alt="">
-          <div class="card-info">
-            <h2>Game 2</h2>
-            <p class="card-tags">Narrative · Puzzle</p>
-            <p class="card-hook">The moment that hooked me: placeholder.</p>
+          <div class="card-faces">
+            <div class="card-front">
+              <img class="card-cover" src="images/cover-placeholder.svg" alt="">
+              <div class="card-info">
+                <h2>Game 2</h2>
+                <p class="card-tags">Narrative · Puzzle</p>
+                <p class="card-hook">The moment that hooked me: placeholder.</p>
+              </div>
+            </div>
+            <div class="card-back" inert>
+              <h3>Designer notes</h3>
+              <ul>
+                <li>System observation: placeholder.</li>
+                <li>System observation: placeholder.</li>
+              </ul>
+              <p><strong>What I'd steal:</strong> placeholder.</p>
+            </div>
           </div>
+          <button class="flip-button" type="button" aria-pressed="false">Designer notes</button>
         </article>
       </li>
 
       <li>
         <article class="card">
-          <img class="card-cover" src="images/cover-placeholder.svg" alt="">
-          <div class="card-info">
-            <h2>Game 3</h2>
-            <p class="card-tags">Management · Economy</p>
-            <p class="card-hook">The moment that hooked me: placeholder.</p>
+          <div class="card-faces">
+            <div class="card-front">
+              <img class="card-cover" src="images/cover-placeholder.svg" alt="">
+              <div class="card-info">
+                <h2>Game 3</h2>
+                <p class="card-tags">Management · Economy</p>
+                <p class="card-hook">The moment that hooked me: placeholder.</p>
+              </div>
+            </div>
+            <div class="card-back" inert>
+              <h3>Designer notes</h3>
+              <ul>
+                <li>System observation: placeholder.</li>
+                <li>System observation: placeholder.</li>
+              </ul>
+              <p><strong>What I'd steal:</strong> placeholder.</p>
+            </div>
           </div>
+          <button class="flip-button" type="button" aria-pressed="false">Designer notes</button>
         </article>
       </li>
 
       <li>
         <article class="card">
-          <img class="card-cover" src="images/cover-placeholder.svg" alt="">
-          <div class="card-info">
-            <h2>Game 4</h2>
-            <p class="card-tags">Action · Metroidvania</p>
-            <p class="card-hook">The moment that hooked me: placeholder.</p>
+          <div class="card-faces">
+            <div class="card-front">
+              <img class="card-cover" src="images/cover-placeholder.svg" alt="">
+              <div class="card-info">
+                <h2>Game 4</h2>
+                <p class="card-tags">Action · Metroidvania</p>
+                <p class="card-hook">The moment that hooked me: placeholder.</p>
+              </div>
+            </div>
+            <div class="card-back" inert>
+              <h3>Designer notes</h3>
+              <ul>
+                <li>System observation: placeholder.</li>
+                <li>System observation: placeholder.</li>
+              </ul>
+              <p><strong>What I'd steal:</strong> placeholder.</p>
+            </div>
           </div>
+          <button class="flip-button" type="button" aria-pressed="false">Designer notes</button>
         </article>
       </li>
 
       <li>
         <article class="card">
-          <img class="card-cover" src="images/cover-placeholder.svg" alt="">
-          <div class="card-info">
-            <h2>Game 5</h2>
-            <p class="card-tags">Simulation · Cozy</p>
-            <p class="card-hook">The moment that hooked me: placeholder.</p>
+          <div class="card-faces">
+            <div class="card-front">
+              <img class="card-cover" src="images/cover-placeholder.svg" alt="">
+              <div class="card-info">
+                <h2>Game 5</h2>
+                <p class="card-tags">Simulation · Cozy</p>
+                <p class="card-hook">The moment that hooked me: placeholder.</p>
+              </div>
+            </div>
+            <div class="card-back" inert>
+              <h3>Designer notes</h3>
+              <ul>
+                <li>System observation: placeholder.</li>
+                <li>System observation: placeholder.</li>
+              </ul>
+              <p><strong>What I'd steal:</strong> placeholder.</p>
+            </div>
           </div>
+          <button class="flip-button" type="button" aria-pressed="false">Designer notes</button>
         </article>
       </li>
 
       <li>
         <article class="card">
-          <img class="card-cover" src="images/cover-placeholder.svg" alt="">
-          <div class="card-info">
-            <h2>Game 6</h2>
-            <p class="card-tags">Strategy · Turn-based</p>
-            <p class="card-hook">The moment that hooked me: placeholder.</p>
+          <div class="card-faces">
+            <div class="card-front">
+              <img class="card-cover" src="images/cover-placeholder.svg" alt="">
+              <div class="card-info">
+                <h2>Game 6</h2>
+                <p class="card-tags">Strategy · Turn-based</p>
+                <p class="card-hook">The moment that hooked me: placeholder.</p>
+              </div>
+            </div>
+            <div class="card-back" inert>
+              <h3>Designer notes</h3>
+              <ul>
+                <li>System observation: placeholder.</li>
+                <li>System observation: placeholder.</li>
+              </ul>
+              <p><strong>What I'd steal:</strong> placeholder.</p>
+            </div>
           </div>
+          <button class="flip-button" type="button" aria-pressed="false">Designer notes</button>
         </article>
       </li>
 
