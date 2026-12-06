@@ -1,3 +1,13 @@
+/* ===== 调节面板：想改卡片墙的大小，只改这里的数字 ===== */
+
+:root {
+  --card-min-width: 26rem;   /* 每张卡片最窄多宽。调大 → 每行卡片变少；调小 → 每行卡片变多 */
+  --cover-width: 10rem;      /* 封面宽度。封面高度会按下面的比例自动跟着变 */
+  --cover-ratio: 2 / 3;      /* 封面高宽比。2 / 3 是 Steam 库封面；13 / 17 接近 PS 盒子 */
+  --wall-gap: 1rem;          /* 卡片和卡片之间的缝 */
+  --card-gap: 1rem;          /* 卡片里面封面和文字之间的缝 */
+}
+
 /* ===== 整页 ===== */
 
 body {
@@ -9,30 +19,30 @@ body {
 /* ===== 卡片墙 ===== */
 
 .game-list {
-  display: grid;                                                       /* 变成网格 */
-  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); /* 能放几列放几列，每列最窄 26rem；窗口比 26rem 还窄时就占满整行 */
-  gap: 1rem;                                                           /* 卡片之间的缝 */
-  list-style: none;                                                    /* 去掉 ul 的圆点 */
-  padding: 0;                                                          /* 去掉 ul 的左缩进 */
+  display: grid;                                                                        /* 变成网格 */
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min-width), 100%), 1fr)); /* 能放几列放几列，每列最窄 --card-min-width；窗口更窄时就占满整行 */
+  gap: var(--wall-gap);                                                                 /* 卡片之间的缝 */
+  list-style: none;                                                                     /* 去掉 ul 的圆点 */
+  padding: 0;                                                                           /* 去掉 ul 的左缩进 */
 }
 
 /* ===== 单张卡片：左封面、右信息 ===== */
 
 .card {
-  box-sizing: border-box;              /* 宽高把边框和内边距也算进去，卡片不会撑出格子 */
-  height: 100%;                        /* 填满格子的高度，同一行的卡片一样高 */
-  border: 2px solid black;             /* 边框：粗细 样式 颜色 */
-  padding: 1rem;                       /* 边框和内容之间的空隙 */
-  display: grid;                       /* 卡片里面也是一个网格 */
-  grid-template-columns: 10rem 1fr;    /* 两列：左边封面固定 10rem 宽，右边信息占剩下的 */
-  gap: 1rem;                           /* 封面和信息之间的缝 */
-  align-items: start;                  /* 两栏都贴着顶部对齐 */
+  box-sizing: border-box;                            /* 宽高把边框和内边距也算进去，卡片不会撑出格子 */
+  height: 100%;                                      /* 填满格子的高度，同一行的卡片一样高 */
+  border: 2px solid black;                           /* 边框：粗细 样式 颜色 */
+  padding: 1rem;                                     /* 边框和内容之间的空隙 */
+  display: grid;                                     /* 卡片里面也是一个网格 */
+  grid-template-columns: var(--cover-width) 1fr;     /* 两列：左边封面宽 --cover-width，右边信息占剩下的 */
+  gap: var(--card-gap);                              /* 封面和信息之间的缝 */
+  align-items: start;                                /* 两栏都贴着顶部对齐 */
 }
 
 .card-cover {
   display: block;                      /* 去掉图片底下多出来的几像素空隙 */
-  width: 100%;                         /* 宽度填满左栏的 10rem */
-  aspect-ratio: 2 / 3;                 /* 高宽比 2:3，和 Steam 库封面一样；PS 盒子约 13 / 17 */
+  width: 100%;                         /* 宽度填满左栏 */
+  aspect-ratio: var(--cover-ratio);    /* 高度按比例自动算 */
   object-fit: cover;                   /* 图片比例不对时裁掉多余部分，不会被压扁 */
 }
 
