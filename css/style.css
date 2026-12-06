@@ -1,0 +1,28 @@
+/* ===== 整页 ===== */
+
+body {
+  margin: 0;                          /* 去掉浏览器默认的页面外边距 */
+  padding: 1rem;                      /* 内容和窗口边缘留 1rem 空隙 */
+  font-family: system-ui, sans-serif; /* 用系统自带的无衬线字体 */
+}
+
+/* ===== 卡片墙 ===== */
+
+.game-list {
+  display: grid;                                         /* 变成网格 */
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); /* 能放几列放几列，每列最窄 16rem */
+  gap: 1rem;                                             /* 卡片之间的缝 */
+  list-style: none;                                      /* 去掉 ul 的圆点 */
+  padding: 0;                                            /* 去掉 ul 的左缩进 */
+}
+
+.card {
+  box-sizing: border-box;   /* 宽高把边框和内边距也算进去，卡片不会撑出格子 */
+  height: 100%;             /* 填满格子的高度，同一行的卡片一样高 */
+  border: 2px solid black;  /* 边框：粗细 样式 颜色 */
+  padding: 1rem;            /* 边框和文字之间的空隙 */
+}
+
+.card-tags {
+  font-size: 0.875rem;      /* 标签文字比正文小一点 */
+}
