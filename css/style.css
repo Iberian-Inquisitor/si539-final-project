@@ -1,20 +1,73 @@
-/* ===== 调节面板：想改卡片墙的大小，只改这里的数字 ===== */
+/* ===== 调节面板：想改卡片墙的大小、颜色、字体，只改这里 ===== */
 
 :root {
+  /* 尺寸 */
   --card-min-width: 26rem;   /* 每张卡片最窄多宽。调大 → 每行卡片变少；调小 → 每行卡片变多 */
   --cover-width: 10rem;      /* 封面宽度。封面高度会按下面的比例自动跟着变 */
   --cover-ratio: 2 / 3;      /* 封面高宽比。2 / 3 是 Steam 库封面；13 / 17 接近 PS 盒子 */
-  --wall-gap: 1rem;          /* 卡片和卡片之间的缝 */
+  --wall-gap: 1.5rem;        /* 卡片和卡片之间的缝 */
   --card-gap: 1rem;          /* 卡片里面封面和文字之间的缝 */
   --flip-time: 0.6s;         /* 翻一次卡片要多久 */
+
+  /* 颜色：游戏存档菜单风 */
+  --color-bg: #101318;       /* 页面背景：接近黑的深蓝灰 */
+  --color-panel: #181d25;    /* 卡片底色：比背景亮一点 */
+  --color-line: #2e3643;     /* 卡片平时的细边框 */
+  --color-text: #e6e9ee;     /* 主要文字 */
+  --color-text-dim: #a9b1bd; /* 次要文字 */
+  --color-accent: #ffb000;   /* 强调色：琥珀色 */
+
+  /* 字体 */
+  --font-heading: "Space Grotesk", system-ui, sans-serif;  /* 标题 */
+  --font-body: "JetBrains Mono", ui-monospace, monospace;  /* 正文：等宽字体，像游戏菜单 */
 }
 
 /* ===== 整页 ===== */
 
 body {
   margin: 0;                          /* 去掉浏览器默认的页面外边距 */
-  padding: 1rem;                      /* 内容和窗口边缘留 1rem 空隙 */
-  font-family: system-ui, sans-serif; /* 用系统自带的无衬线字体 */
+  padding: 3rem 1rem;                 /* 上下留 3rem，左右留 1rem */
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+/* 页头和卡片墙都放在中间一栏，最宽 72rem */
+.page-header,
+main {
+  max-width: 72rem;
+  margin: 0 auto;                     /* 左右 auto = 水平居中 */
+}
+
+/* ===== 页头：英文大标题 + 中文小标题 + 左侧色带 ===== */
+
+.page-header {
+  margin-bottom: 2.5rem;
+}
+
+.page-title {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 0.6rem solid var(--color-accent);  /* 标题左边的琥珀色色带 */
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4rem);            /* 字号随窗口变：最小 2.5rem，最大 4rem */
+  line-height: 1;
+  text-transform: uppercase;                      /* 显示成大写，HTML 里还是正常大小写 */
+}
+
+.page-title-sub {
+  display: block;                     /* 中文小标题单独占一行 */
+  margin-top: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0.2em;              /* 字距拉开一点 */
+  color: var(--color-accent);
+}
+
+.page-lead {
+  margin: 0;
+  color: var(--color-text-dim);
 }
 
 /* ===== 卡片墙 ===== */
@@ -24,20 +77,54 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min-width), 100%), 1fr)); /* 能放几列放几列，每列最窄 --card-min-width；窗口更窄时就占满整行 */
   gap: var(--wall-gap);                                                                 /* 卡片之间的缝 */
   list-style: none;                                                                     /* 去掉 ul 的圆点 */
+  margin: 0;
   padding: 0;                                                                           /* 去掉 ul 的左缩进 */
+  counter-reset: slot;                /* 开一个叫 slot 的计数器，从 0 开始 */
 }
 
-/* ===== 单张卡片：上面是会翻的两面，下面是按钮 ===== */
+/* ===== 单张卡片：存档槽 ===== */
 
 .card {
+  position: relative;                  /* 让下面的角括号以卡片为基准定位 */
   box-sizing: border-box;              /* 宽高把边框和内边距也算进去，卡片不会撑出格子 */
   height: 100%;                        /* 填满格子的高度，同一行的卡片一样高 */
-  border: 2px solid black;             /* 边框：粗细 样式 颜色 */
-  padding: 1rem;                       /* 边框和内容之间的空隙 */
+  border: 1px solid var(--color-line); /* 平时是一条暗色细边框 */
+  padding: 1.25rem;
+  background: var(--color-panel);
   display: grid;                       /* 卡片分上下两行 */
   grid-template-rows: 1fr auto;        /* 上行（两面）占满剩余高度，下行（按钮）按自身高度 */
-  gap: var(--card-gap);                /* 两面和按钮之间的缝 */
+  gap: var(--card-gap);
   perspective: 1000px;                 /* 翻转时的「镜头距离」，有了它才看得出立体感 */
+  counter-increment: slot;             /* 每遇到一张卡片，计数器 +1 */
+  transition: border-color 0.15s;      /* 边框颜色变化时有 0.15 秒过渡 */
+}
+
+/* 伪元素画的 HUD 角括号：两个只有两条边的小方框，贴在左上角和右下角 */
+.card::before,
+.card::after {
+  content: "";                         /* 伪元素必须有 content 才会显示，这里是空的 */
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--color-accent);
+}
+
+.card::before {
+  top: -1px;
+  left: -1px;
+  border-width: 3px 0 0 3px;           /* 只画上边和左边 → 左上角 */
+}
+
+.card::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 3px 3px 0;           /* 只画右边和下边 → 右下角 */
+}
+
+/* 鼠标移上去，或者键盘焦点在卡片里面时，整条边框亮起来 */
+.card:hover,
+.card:focus-within {
+  border-color: var(--color-accent);
 }
 
 /* ===== 两面叠放和翻转 ===== */
@@ -64,7 +151,8 @@ body {
 
 /* 用户在系统里开了「减少动态效果」：不播动画，直接换面 */
 @media (prefers-reduced-motion: reduce) {
-  .card-faces {
+  .card-faces,
+  .card {
     transition: none;
   }
 }
@@ -74,7 +162,7 @@ body {
 .card-front {
   display: grid;                                     /* 正面里面又是一个网格 */
   grid-template-columns: var(--cover-width) 1fr;     /* 两列：左边封面宽 --cover-width，右边信息占剩下的 */
-  gap: var(--card-gap);                              /* 封面和信息之间的缝 */
+  gap: var(--card-gap);
   align-items: start;                                /* 两栏都贴着顶部对齐 */
 }
 
@@ -85,32 +173,83 @@ body {
   object-fit: cover;                   /* 图片比例不对时裁掉多余部分，不会被压扁 */
 }
 
-.card-info h2,
-.card-back h3 {
-  margin-top: 0;                       /* 去掉标题上方的默认空隙 */
+/* 存档编号：用计数器自动生成 SLOT 01、SLOT 02……，不用在 HTML 里一张张手写 */
+.card-info::before {
+  content: "SLOT " counter(slot, decimal-leading-zero);  /* decimal-leading-zero = 个位数前面补 0 */
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
 }
 
+.card-info h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+/* 类型标签：琥珀色细框，直角 */
 .card-tags {
-  font-size: 0.875rem;                 /* 标签文字比正文小一点 */
+  display: inline-block;               /* 让边框只包住文字，不拉满整行 */
+  margin: 0 0 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--color-accent);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+}
+
+.card-hook {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+}
+
+/* ===== 背面：策划笔记 ===== */
+
+.card-back h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-back ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.card-back p {
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 /* ===== 翻转按钮 ===== */
 
 .flip-button {
   justify-self: start;                 /* 按钮靠左，不拉满整行 */
-  padding: 0.5rem 1rem;                /* 上下 0.5rem，左右 1rem */
-  border: 2px solid black;
-  background: white;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-text);
+  background: transparent;             /* 透明底，露出卡片的颜色 */
+  color: var(--color-text);
   font: inherit;                       /* 按钮默认字体很小，改成和页面一样 */
+  font-size: 0.85rem;
   cursor: pointer;                     /* 鼠标移上去变成小手 */
 }
 
+/* 鼠标悬停，或者按下状态（正在看背面）：琥珀底、深色字 */
+.flip-button:hover,
 .flip-button[aria-pressed="true"] {
-  background: black;                   /* 按下状态（正在看背面）：黑底白字 */
-  color: white;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 .flip-button:focus-visible {
-  outline: 3px solid blue;             /* 用键盘 Tab 到按钮时，显示一圈明显的蓝框 */
-  outline-offset: 2px;
+  outline: 3px solid var(--color-accent);  /* 用键盘 Tab 到按钮时，显示一圈明显的琥珀色框 */
+  outline-offset: 3px;
 }
