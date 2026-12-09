@@ -1,12 +1,20 @@
 /* ===== 调节面板：想改卡片墙的大小、颜色、字体，只改这里 ===== */
 
 :root {
-  /* 尺寸 */
-  --card-min-width: 26rem;   /* 每张卡片最窄多宽。调大 → 每行卡片变少；调小 → 每行卡片变多 */
+  /* 整页 */
+  --page-max-width: 86rem;   /* 页眉、内容、页脚最宽多少。以前是 72rem，跟着卡片一起放大了约 20% */
+  --frame-width: clamp(12px, 2.5vw, 32px); /* 外框粗细：随窗口变，最细 12px（手机），最粗 32px（大屏） */
+  --color-frame: #5fe0c6;    /* 外框颜色：薄荷青，和小屏幕上的字、卡片悬停投影同色 */
+
+  /* 卡片墙 */
+  --card-scale: 1.2;         /* 卡片墙整体缩放：1 = 原大，1.2 = 放大 20%。比例和排版不变 */
+  --card-min-width: 26rem;  /* 每张卡片最窄多宽。调大 → 每行卡片变少；调小 → 每行卡片变多 */
   --cover-width: 10rem;      /* 封面宽度。封面高度会按下面的比例自动跟着变 */
   --cover-ratio: 2 / 3;      /* 封面高宽比。2 / 3 是 Steam 库封面；13 / 17 接近 PS 盒子 */
   --wall-gap: 1.75rem;       /* 卡片和卡片之间的缝（比以前大一点，给卡片的投影留位置） */
   --card-gap: 1rem;          /* 卡片里面封面和文字之间的缝 */
+  --card-padding: 1.25rem;   /* 卡片边框和内容之间的留白 */
+  --page-gutter: 1.5rem;     /* 外框和内容之间的留白 */
   --flip-time: 0.6s;         /* 翻一次卡片要多久 */
 
   /* 颜色：MiniDisc 存档风。灰白纸底 + 墨线 + 深蓝，薄荷绿只出现在深蓝小屏上，红色只做装饰 */
@@ -32,7 +40,10 @@
 /* 窄屏手机（30rem ≈ 480px 以下）：封面缩窄，给右边文字多留空间 */
 @media (max-width: 30rem) {
   :root {
-    --cover-width: 6rem;     /* 只改变量，用到它的地方会自动跟着变 */
+    --cover-width: 5rem;     /* 只改变量，用到它的地方会自动跟着变 */
+    --card-scale: 1;         /* 手机屏幕本来就窄，卡片不放大 */
+    --card-padding: 0.875rem; /* 留白收窄，给文字多腾地方 */
+    --page-gutter: 0.5rem;
   }
 }
 
@@ -40,18 +51,30 @@
 
 body {
   margin: 0;                          /* 去掉浏览器默认的页面外边距 */
-  padding: 0 1rem;                    /* 左右留 1rem；上下的空间交给页眉和页脚自己管 */
+  /* 内边距 = 外框粗细 + 一点留白，内容永远不会被外框压住 */
+  padding: var(--frame-width) calc(var(--frame-width) + var(--page-gutter));
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.6;                   /* 行距稍微拉开，读起来更轻松 */
 }
 
-/* 页眉、内容、页脚都放在中间一栏，最宽 72rem，左边缘对齐 */
+/* 外框：一层固定在屏幕上的「边框」，像设备屏幕的外壳。
+   内容在它里面滚动，它自己一动不动 */
+body::before {
+  content: "";
+  position: fixed;                    /* 固定在屏幕上，不跟着页面滚 */
+  inset: 0;                           /* 上下左右都贴着屏幕边缘 */
+  border: var(--frame-width) solid var(--color-frame);
+  pointer-events: none;               /* 鼠标点击穿过它，不挡住下面的链接和按钮 */
+  z-index: 10;                        /* 盖在内容上面：卡片滚到边缘时会钻到外框底下 */
+}
+
+/* 页眉、内容、页脚都放在中间一栏，最宽 --page-max-width，左边缘对齐 */
 .site-header,
 main,
 .site-footer {
-  max-width: 72rem;
+  max-width: var(--page-max-width);
   margin-inline: auto;                /* 左右外边距 auto = 水平居中；上下不受影响 */
 }
 
@@ -127,6 +150,7 @@ main,
   margin: 0;
   padding: 0;                                                                           /* 去掉 ul 的左缩进 */
   counter-reset: slot;                /* 开一个叫 slot 的计数器，从 0 开始 */
+  zoom: var(--card-scale);            /* 整面卡片墙按比例放大：字、封面、边框、间距一起变，排版不变 */
 }
 
 /* ===== 单张卡片：存档槽 ===== */
@@ -136,7 +160,7 @@ main,
   box-sizing: border-box;              /* 宽高把边框和内边距也算进去，卡片不会撑出格子 */
   height: 100%;                        /* 填满格子的高度，同一行的卡片一样高 */
   border: 2px solid var(--color-ink);  /* 墨线轮廓，像插画的勾线 */
-  padding: 1.25rem;
+  padding: var(--card-padding);
   background: var(--color-panel);
   box-shadow: 6px 6px 0 var(--color-shadow); /* 往右下错开 6px 的实色投影，没有模糊，像贴纸 */
   display: grid;                       /* 卡片分上下两行 */
@@ -209,7 +233,8 @@ main,
 
 .card-front {
   display: grid;                                     /* 正面里面又是一个网格 */
-  grid-template-columns: var(--cover-width) 1fr;     /* 两列：左边封面宽 --cover-width，右边信息占剩下的 */
+  grid-template-columns: var(--cover-width) minmax(0, 1fr); /* 两列：左边封面宽 --cover-width，右边信息占剩下的。
+                                                              minmax(0, …) 允许右栏比最长的单词还窄，长单词会换行，不会撑出卡片 */
   gap: var(--card-gap);
   align-items: start;                                /* 两栏都贴着顶部对齐 */
 }
@@ -242,6 +267,7 @@ main,
   font-family: var(--font-heading);
   font-size: 1.4rem;
   line-height: 1.2;
+  overflow-wrap: break-word;           /* 窄屏上一个单词放不下时，允许在单词中间换行 */
 }
 
 /* 类型标签：深蓝细框，直角 */
