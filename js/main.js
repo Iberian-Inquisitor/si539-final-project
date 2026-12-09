@@ -9,8 +9,8 @@
 //    卡片结构和以前手写在 index.html 里的一模一样：
 //    article.card → card-faces（两面叠在一起，翻转时转它）→ card-front 正面 + card-back 背面（一开始 inert）；
 //    翻转按钮在 card-faces 外面，不跟着转。
-//    封面现在是一块写着 COVER 的占位色块（aria-hidden：读屏器跳过它，标题已经说了是哪个游戏）；
-//    以后有真封面图，把这个 div 换回 <img class="card-cover" src="…" alt="">
+//    封面图的 alt 留空：右边标题已经写了游戏名，读屏器不用再念一遍。
+//    width / height 先告诉浏览器图片的比例，图片还没下载完时也能占好位置，页面不会跳
 function cardHTML(game) {
   // 策划笔记有好几条：每一条套上 <li></li>，再用 join("") 首尾相接拼成一整段
   const notesHTML = game.notes.map(function (note) {
@@ -22,7 +22,7 @@ function cardHTML(game) {
       <article class="card">
         <div class="card-faces">
           <div class="card-front">
-            <div class="card-cover card-cover-placeholder" aria-hidden="true">Cover</div>
+            <img class="card-cover" src="${game.cover}" alt="" width="300" height="450">
             <div class="card-info">
               <h2>${game.title}</h2>
               <p class="card-tags">${game.tags}</p>

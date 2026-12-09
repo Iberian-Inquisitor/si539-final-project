@@ -217,22 +217,10 @@ main,
 .card-cover {
   display: block;                      /* 去掉图片底下多出来的几像素空隙 */
   width: 100%;                         /* 宽度填满左栏 */
+  height: auto;                        /* 高度不按 HTML 里写的 450，交给下面的比例来算 */
   aspect-ratio: var(--cover-ratio);    /* 高度按比例自动算 */
   object-fit: cover;                   /* 图片比例不对时裁掉多余部分，不会被压扁 */
   outline: 2px solid var(--color-ink); /* 封面也描一圈墨线 */
-}
-
-/* 还没有封面图时的占位：一块淡蓝色，中间写 COVER，字体和导航一样 */
-.card-cover-placeholder {
-  display: grid;
-  place-items: center;                 /* 文字放在正中间 */
-  background: var(--color-shadow);
-  color: var(--color-accent);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
 }
 
 /* 存档编号：用计数器自动生成 SLOT 01、SLOT 02……，不用在 HTML 里一张张手写。
