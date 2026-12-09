@@ -98,17 +98,16 @@ main,
   background: var(--color-signal);
 }
 
-/* 读屏器专用：眼睛看不到，但读屏器照常能读。每页的 h1 用它 */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);              /* 把它裁成看不见 */
-  white-space: nowrap;
-  border: 0;
+/* ===== 本页标题：左侧红色色带 + 大写粗体 ===== */
+
+.page-title {
+  margin: 0 0 2.5rem;
+  padding-left: 1rem;
+  border-left: 0.6rem solid var(--color-signal);  /* 标题左边的红色色带 */
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4rem);            /* 字号随窗口变：最小 2.5rem，最大 4rem */
+  line-height: 1;
+  text-transform: uppercase;                      /* 显示成大写，HTML 里还是正常大小写 */
 }
 
 /* ===== 卡片墙上方的工具栏：一键全部翻面 ===== */
