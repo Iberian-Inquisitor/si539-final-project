@@ -33,21 +33,67 @@
 
 body {
   margin: 0;                          /* 去掉浏览器默认的页面外边距 */
-  padding: 3rem 1rem;                 /* 上下留 3rem，左右留 1rem */
+  padding: 0 1rem;                    /* 左右留 1rem；上下的空间交给页眉和页脚自己管 */
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   line-height: 1.5;
 }
 
-/* 页头和卡片墙都放在中间一栏，最宽 72rem */
-.page-header,
-main {
+/* 页眉、内容、页脚都放在中间一栏，最宽 72rem，左边缘对齐 */
+.site-header,
+main,
+.site-footer {
   max-width: 72rem;
-  margin: 0 auto;                     /* 左右 auto = 水平居中 */
+  margin-inline: auto;                /* 左右外边距 auto = 水平居中；上下不受影响 */
 }
 
-/* ===== 页头：英文大标题 + 中文小标题 + 左侧色带 ===== */
+/* ===== 页眉：站名 + 导航 ===== */
+
+.site-header {
+  display: flex;                      /* 站名和导航排成一行 */
+  justify-content: space-between;     /* 一个推到最左，一个推到最右 */
+  align-items: center;                /* 上下居中对齐 */
+  flex-wrap: wrap;                    /* 窗口太窄放不下时，导航换到下一行 */
+  gap: 0.75rem 1.5rem;                /* 换行后的上下缝 0.75rem，左右缝 1.5rem */
+  padding-block: 1.25rem;             /* 上下内边距 */
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--color-line); /* 底下一条细线，把页眉和内容分开 */
+}
+
+/* 站名：大写、加粗，前面一个琥珀色小方块，呼应大标题的色带 */
+.site-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  text-decoration: none;              /* 去掉链接下划线：放在页眉左上角，大家都知道它能点 */
+}
+
+.site-name::before {
+  content: "";
+  display: inline-block;              /* 行内的小盒子，才能设宽高 */
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.6rem;
+  background: var(--color-accent);
+}
+
+.site-nav {
+  display: flex;                      /* 导航链接横着排 */
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.site-nav a {
+  text-decoration: none;              /* 导航区里的链接靠位置和悬停变色识别，不用下划线 */
+}
+
+/* ===== 本页标题区：英文大标题 + 中文小标题 + 左侧色带 ===== */
 
 .page-header {
   margin-bottom: 2.5rem;
@@ -197,9 +243,13 @@ main {
   line-height: 1.2;
 }
 
-/* 标题扫色：鼠标移到卡片上，游戏名从左往右刷成琥珀色 */
+/* 扫色：从左往右把文字刷成琥珀色。卡片标题和导航链接共用同一套代码 */
 .card-info h2 {
-  width: fit-content;                  /* 标题宽度只包住文字，扫色的速度才和文字长度对得上 */
+  width: fit-content;                  /* 标题宽度只包住文字，扫色的速度才和文字长度对得上（链接本来就只包住文字） */
+}
+
+.card-info h2,
+.site-nav a {
   background: linear-gradient(to right, var(--color-accent) 50%, var(--color-text) 50%); /* 左半琥珀、右半白，中间一刀切开 */
   background-size: 200% 100%;          /* 背景是标题的 2 倍宽，一次只露出一半 */
   background-position: 100% 0;         /* 平时露出右半：白色 */
@@ -209,14 +259,19 @@ main {
   transition: background-position 0.3s ease-out; /* 背景位置变化时，花 0.3 秒滑过去 */
 }
 
+/* 什么时候刷：鼠标在卡片上 / 键盘焦点在卡片里；导航链接被悬停、被 Tab 选中，或者就是当前这一页 */
 .card:hover .card-info h2,
-.card:focus-within .card-info h2 {
+.card:focus-within .card-info h2,
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="page"] {
   background-position: 0 0;            /* 背景滑到左半：琥珀色从左往右刷过来 */
 }
 
 /* 减少动态效果：直接变色，不播滑动。要写在上面那条 transition 后面才能盖住它 */
 @media (prefers-reduced-motion: reduce) {
-  .card-info h2 {
+  .card-info h2,
+  .site-nav a {
     transition: none;
   }
 }
@@ -280,7 +335,33 @@ main {
   color: var(--color-bg);
 }
 
+/* 用键盘 Tab 到按钮或链接时，显示一圈明显的琥珀色框 */
+a:focus-visible,
 .flip-button:focus-visible {
-  outline: 3px solid var(--color-accent);  /* 用键盘 Tab 到按钮时，显示一圈明显的琥珀色框 */
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* ===== 页脚：署名、AI 说明、链接 ===== */
+
+.site-footer {
+  margin-top: 4rem;                   /* 和最后一排卡片拉开距离 */
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-line); /* 顶上一条细线，和页眉底下那条呼应 */
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+}
+
+.site-footer p {
+  margin: 0 0 0.4rem;
+}
+
+/* 页脚链接保留下划线：混在句子里，没有下划线就认不出是链接 */
+.site-footer a {
+  color: var(--color-text);
+  text-underline-offset: 0.2em;       /* 下划线往下挪一点，不贴着字 */
+}
+
+.site-footer a:hover {
+  color: var(--color-accent);
 }

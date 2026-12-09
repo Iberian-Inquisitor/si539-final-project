@@ -5,8 +5,8 @@ const flipButtons = document.querySelectorAll(".flip-button");
 
 // 2. 对每一个按钮，都装上「被点击时要做的事」
 flipButtons.forEach(function (button) {
-  // 0. 先给按钮补上游戏名：读屏器会念「Designer notes: Limbus Company」，
-  //    而不是 28 个一模一样的「Designer notes」
+  // 0. 先给按钮补上游戏名：读屏器会念「Designer notes: Inscryption」，
+  //    而不是 8 个一模一样的「Designer notes」
   const title = button.closest(".card").querySelector("h2").textContent;
   button.setAttribute("aria-label", "Designer notes: " + title);
 

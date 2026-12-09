@@ -12,15 +12,29 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- 页头：页面最上方的标题区 -->
-  <header class="page-header">
-    <!-- 英文大标题 + 中文小标题。大写是 CSS 变的，这样读屏器不会把大写字母一个个拼读 -->
-    <h1 class="page-title">Game Notes <span class="page-title-sub" lang="zh">游戏笔记</span></h1>
-    <p class="page-lead">Indie games I played as a systems designer, and what I learned from them.</p>
+  <!-- 页眉：全站共用，左边站名，右边导航。以后加新页面，每页都复制这一段 -->
+  <header class="site-header">
+    <!-- 站名也是链接，点它回首页 -->
+    <a class="site-name" href="index.html">Game Notes</a>
+    <!-- nav = 导航区；aria-label 给它起名，读屏器会念「Main, navigation」 -->
+    <nav aria-label="Main">
+      <ul class="site-nav">
+        <!-- aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把当前链接染色 -->
+        <li><a href="index.html" aria-current="page">Notes</a></li>
+        <li><a href="https://github.com/Iberian-Inquisitor/si539-final-project">GitHub</a></li>
+      </ul>
+    </nav>
   </header>
 
   <!-- 主要内容区：一页只有一个 main -->
   <main>
+    <!-- 本页标题区。放进 main 里面，这样页面上只有一个 banner（最上面的 site-header） -->
+    <header class="page-header">
+      <!-- 英文大标题 + 中文小标题。大写是 CSS 变的，这样读屏器不会把大写字母一个个拼读 -->
+      <h1 class="page-title">Game Notes <span class="page-title-sub" lang="zh">游戏笔记</span></h1>
+      <p class="page-lead">Indie games I played as a systems designer, and what I learned from them.</p>
+    </header>
+
     <!-- 卡片墙：ul 是一组同类的东西，每个 li 装一张卡片 -->
     <!-- 以后加中文游戏名时，给 h2 写上 lang="zh"，读屏器才会用中文发音去念 -->
     <ul class="game-list">
@@ -225,5 +239,16 @@
 
     </ul>
   </main>
+
+  <!-- 页脚：全站共用，署名、AI 使用说明、链接 -->
+  <footer class="site-footer">
+    <p>Made by Jiahuan Liang for SI 539, Fall 2026.</p>
+    <p>Code written with help from Claude (AI). I read, tested, and adjusted every part.</p>
+    <p>
+      <a href="https://github.com/Iberian-Inquisitor/si539-final-project">Source on GitHub</a>
+      <!-- #top 是浏览器内置的：跳到页面最顶上，不用另外写 id -->
+      · <a href="#top">Back to top</a>
+    </p>
+  </footer>
 </body>
 </html>
