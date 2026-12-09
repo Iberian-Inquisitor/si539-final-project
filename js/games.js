@@ -75,7 +75,7 @@ const games = [
   {
     title: "Fortune 499",
     cover: "images/covers/fortune-499.jpg",
-    tags: "Indie · TBD",
+    tags: "Card Game · Storytelling",
     hook: "A game that turned luck into something I wanted to plan around.",
     notes: [
       "Placeholder: system observation.",
