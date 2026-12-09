@@ -449,3 +449,10 @@ button:focus-visible {
     transition: none;
   }
 }
+
+/* 例外：Game Notes 页的大标题固定墨色，不参与扫色。
+   写在扫色代码后面，才能盖住上面的渐变背景和透明文字 */
+.page-title-static {
+  background: none;                    /* 去掉扫色用的渐变 */
+  color: var(--color-text);            /* 文字恢复成墨色 */
+}
