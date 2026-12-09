@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Game Notes | Jiahuan Liang</title>
-  <!-- Google Fonts：标题用 Space Grotesk，正文用等宽的 JetBrains Mono -->
+  <!-- Google Fonts：标题和正文都用 Lexend（为易读设计的几何无衬线体），小屏幕标签用等宽的 JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -21,6 +21,7 @@
       <ul class="site-nav">
         <!-- aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把当前链接染色 -->
         <li><a href="index.html" aria-current="page">Notes</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="https://github.com/Iberian-Inquisitor/si539-final-project">GitHub</a></li>
       </ul>
     </nav>
@@ -34,6 +35,11 @@
       <h1 class="page-title">Game Notes <span class="page-title-sub" lang="zh">游戏笔记</span></h1>
       <p class="page-lead">Indie games I played as a systems designer, and what I learned from them.</p>
     </header>
+
+    <!-- 工具栏：一键把所有卡片翻到策划视角，再按一次全部翻回来 -->
+    <div class="wall-toolbar">
+      <button class="flip-all-button" type="button" aria-pressed="false">Flip all cards</button>
+    </div>
 
     <!-- 卡片墙：ul 是一组同类的东西，每个 li 装一张卡片 -->
     <!-- 以后加中文游戏名时，给 h2 写上 lang="zh"，读屏器才会用中文发音去念 -->
