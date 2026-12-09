@@ -197,6 +197,30 @@ main {
   line-height: 1.2;
 }
 
+/* 标题扫色：鼠标移到卡片上，游戏名从左往右刷成琥珀色 */
+.card-info h2 {
+  width: fit-content;                  /* 标题宽度只包住文字，扫色的速度才和文字长度对得上 */
+  background: linear-gradient(to right, var(--color-accent) 50%, var(--color-text) 50%); /* 左半琥珀、右半白，中间一刀切开 */
+  background-size: 200% 100%;          /* 背景是标题的 2 倍宽，一次只露出一半 */
+  background-position: 100% 0;         /* 平时露出右半：白色 */
+  -webkit-background-clip: text;       /* 旧版 Safari 要带前缀 */
+  background-clip: text;               /* 背景只在文字的形状里显示 */
+  color: transparent;                  /* 文字本身变透明，露出下面的背景色 */
+  transition: background-position 0.3s ease-out; /* 背景位置变化时，花 0.3 秒滑过去 */
+}
+
+.card:hover .card-info h2,
+.card:focus-within .card-info h2 {
+  background-position: 0 0;            /* 背景滑到左半：琥珀色从左往右刷过来 */
+}
+
+/* 减少动态效果：直接变色，不播滑动。要写在上面那条 transition 后面才能盖住它 */
+@media (prefers-reduced-motion: reduce) {
+  .card-info h2 {
+    transition: none;
+  }
+}
+
 /* 类型标签：琥珀色细框，直角 */
 .card-tags {
   display: inline-block;               /* 让边框只包住文字，不拉满整行 */
