@@ -20,7 +20,8 @@
   --color-shadow: #c8d4ea;      /* 卡片投影：淡蓝紫 */
   --color-screen: #10304c;      /* 「小屏幕」底色：深海军蓝，像碟片标签那块 */
   --color-screen-text: #5fe0c6; /* 「小屏幕」上的字：薄荷绿 */
-  --color-signal: #d62839;      /* 信号红：像挂绳，只用在角括号、小方块等装饰和大号标题上 */
+  --color-signal: #d62839;      /* 信号红：像挂绳，只用在角括号、小方块、色带这些装饰上 */
+  --color-sweep: #b81d2c;       /* 扫色红：比信号红深一点，当文字颜色也够清楚（对比度 5.2 以上） */
 
   /* 字体 */
   --font-heading: "Lexend", system-ui, sans-serif;         /* 标题：几何无衬线体，现代、干净 */
@@ -243,45 +244,6 @@ main,
   line-height: 1.2;
 }
 
-/* 扫色：从左往右把文字刷成另一种颜色。卡片标题和导航链接共用同一套代码，
-   各自用 --sweep-color 决定刷成什么颜色 */
-.card-info h2 {
-  width: fit-content;                  /* 标题宽度只包住文字，扫色的速度才和文字长度对得上（链接本来就只包住文字） */
-  --sweep-color: var(--color-signal);  /* 标题字大，红色够清楚，刷成红色 */
-}
-
-.site-nav a {
-  --sweep-color: var(--color-accent);  /* 导航字小，红色对比度不够，刷成深蓝 */
-}
-
-.card-info h2,
-.site-nav a {
-  background: linear-gradient(to right, var(--sweep-color) 50%, var(--color-text) 50%); /* 左半是刷的颜色、右半是平时的颜色，中间一刀切开 */
-  background-size: 200% 100%;          /* 背景是文字的 2 倍宽，一次只露出一半 */
-  background-position: 100% 0;         /* 平时露出右半：墨色 */
-  -webkit-background-clip: text;       /* 旧版 Safari 要带前缀 */
-  background-clip: text;               /* 背景只在文字的形状里显示 */
-  color: transparent;                  /* 文字本身变透明，露出下面的背景色 */
-  transition: background-position 0.3s ease-out; /* 背景位置变化时，花 0.3 秒滑过去 */
-}
-
-/* 什么时候刷：鼠标在卡片上 / 键盘焦点在卡片里；导航链接被悬停、被 Tab 选中，或者就是当前这一页 */
-.card:hover .card-info h2,
-.card:focus-within .card-info h2,
-.site-nav a:hover,
-.site-nav a:focus-visible,
-.site-nav a[aria-current="page"] {
-  background-position: 0 0;            /* 背景滑到左半：颜色从左往右刷过来 */
-}
-
-/* 减少动态效果：直接变色，不播滑动。要写在上面那条 transition 后面才能盖住它 */
-@media (prefers-reduced-motion: reduce) {
-  .card-info h2,
-  .site-nav a {
-    transition: none;
-  }
-}
-
 /* 类型标签：深蓝细框，直角 */
 .card-tags {
   display: inline-block;               /* 让边框只包住文字，不拉满整行 */
@@ -385,7 +347,7 @@ button:focus-visible {
   text-underline-offset: 0.2em;
 }
 
-/* ===== 页脚：署名、AI 说明、链接 ===== */
+/* ===== 页脚：链接 ===== */
 
 .site-footer {
   margin-top: 4rem;                   /* 和最后一排卡片拉开距离 */
@@ -407,4 +369,57 @@ button:focus-visible {
 
 .site-footer a:hover {
   color: var(--color-accent);
+}
+
+/* ===== 全站扫色特效：鼠标移上去，文字从左往右刷成红色 =====
+   一套代码用在四个地方：导航链接、页面大标题、About 页小标题、卡片上的游戏名。
+   先在游戏名上试成功，再推广到其他标题，全站只用这一种悬停效果 */
+
+.site-nav a,
+.page-title,
+.prose h2,
+.card-info h2 {
+  --sweep-base: var(--color-text);     /* 平时的颜色：墨色。个别元素可以自己改，见下面的 .prose h2 */
+  background: linear-gradient(to right, var(--color-sweep) 50%, var(--sweep-base) 50%); /* 左半红、右半平时的颜色，中间一刀切开 */
+  background-size: 200% 100%;          /* 背景是文字的 2 倍宽，一次只露出一半 */
+  background-position: 100% 0;         /* 平时露出右半：平时的颜色 */
+  -webkit-background-clip: text;       /* 旧版 Safari 要带前缀 */
+  background-clip: text;               /* 背景只在文字的形状里显示 */
+  color: transparent;                  /* 文字本身变透明，露出下面的背景色 */
+  transition: background-position 0.3s ease-out; /* 背景位置变化时，花 0.3 秒滑过去 */
+}
+
+/* 标题是整行宽的块，要缩到只包住文字，扫色的速度才和文字长度对得上（链接本来就只包住文字） */
+.page-title,
+.prose h2,
+.card-info h2 {
+  width: fit-content;
+}
+
+.prose h2 {
+  --sweep-base: var(--color-accent);   /* About 页小标题平时是深蓝，刷成红 */
+}
+
+/* 什么时候刷：
+   导航链接：被悬停、被 Tab 选中，或者就是当前这一页；
+   大标题和小标题：被悬停；
+   游戏名：鼠标在整张卡片上，或者键盘焦点在卡片里 */
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="page"],
+.page-title:hover,
+.prose h2:hover,
+.card:hover .card-info h2,
+.card:focus-within .card-info h2 {
+  background-position: 0 0;            /* 背景滑到左半：红色从左往右刷过来 */
+}
+
+/* 减少动态效果：直接变色，不播滑动。写在上面那条 transition 后面才能盖住它 */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a,
+  .page-title,
+  .prose h2,
+  .card-info h2 {
+    transition: none;
+  }
 }
