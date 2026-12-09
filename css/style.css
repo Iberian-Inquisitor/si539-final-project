@@ -54,80 +54,61 @@ main,
   margin-inline: auto;                /* 左右外边距 auto = 水平居中；上下不受影响 */
 }
 
-/* ===== 页眉：站名 + 导航 ===== */
+/* ===== 页眉：一排导航，每一项都是「小方块 + 大写粗体」 ===== */
 
 .site-header {
-  display: flex;                      /* 站名和导航排成一行 */
-  justify-content: space-between;     /* 一个推到最左，一个推到最右 */
-  align-items: center;                /* 上下居中对齐 */
-  flex-wrap: wrap;                    /* 窗口太窄放不下时，导航换到下一行 */
-  gap: 0.75rem 1.5rem;                /* 换行后的上下缝 0.75rem，左右缝 1.5rem */
-  padding-block: 1.25rem;             /* 上下内边距 */
-  margin-bottom: 3rem;
+  padding-block: 1.5rem;              /* 上下内边距 */
+  margin-bottom: 2.5rem;
   border-bottom: 1px solid var(--color-line); /* 底下一条细线，把页眉和内容分开 */
-}
-
-/* 站名：大写、加粗，前面一个红色小方块，呼应大标题的色带 */
-.site-name {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text);
-  text-decoration: none;              /* 去掉链接下划线：放在页眉左上角，大家都知道它能点 */
-}
-
-.site-name::before {
-  content: "";
-  display: inline-block;              /* 行内的小盒子，才能设宽高 */
-  width: 0.6rem;
-  height: 0.6rem;
-  margin-right: 0.6rem;
-  background: var(--color-signal);
 }
 
 .site-nav {
   display: flex;                      /* 导航链接横着排 */
-  gap: 1.5rem;
+  flex-wrap: wrap;                    /* 窗口太窄放不下时，自动换到下一行 */
+  gap: 0.75rem 2.25rem;               /* 换行后的上下缝 0.75rem，左右缝 2.25rem */
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 0.9rem;
 }
 
 .site-nav a {
-  text-decoration: none;              /* 导航区里的链接靠位置和悬停变色识别，不用下划线 */
-}
-
-/* ===== 本页标题区：英文大标题 + 中文小标题 + 左侧色带 ===== */
-
-.page-header {
-  margin-bottom: 2.5rem;
-}
-
-.page-title {
-  margin: 0 0 1rem;
-  padding-left: 1rem;
-  border-left: 0.6rem solid var(--color-signal);  /* 标题左边的红色色带 */
+  display: inline-flex;               /* 让前面的小方块和文字排成一行、上下居中 */
+  align-items: center;
+  gap: 0.6rem;                        /* 小方块和文字之间的缝 */
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 6vw, 4rem);            /* 字号随窗口变：最小 2.5rem，最大 4rem */
-  line-height: 1;
-  text-transform: uppercase;                      /* 显示成大写，HTML 里还是正常大小写 */
+  font-weight: 700;
+  text-transform: uppercase;          /* 显示成大写，HTML 里还是正常大小写 */
+  letter-spacing: 0.12em;             /* 字距拉开，像设备上的标签 */
+  text-decoration: none;              /* 导航区里的链接靠位置和变色识别，不用下划线 */
 }
 
-.page-title-sub {
-  display: block;                     /* 中文小标题单独占一行 */
-  margin-top: 0.5rem;
-  font-family: var(--font-body);
-  font-weight: 400;                   /* 小标题不加粗，和大标题拉开层次 */
-  font-size: 1rem;
-  letter-spacing: 0.2em;              /* 字距拉开一点 */
-  color: var(--color-accent);
+/* 每一项前面的小方块：平时是浅灰，悬停、键盘选中、或者就是当前页时变红 */
+.site-nav a::before {
+  content: "";
+  flex: none;                         /* 不许被挤扁 */
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--color-line);
+  transition: background-color 0.15s;
 }
 
-.page-lead {
-  margin: 0;
-  color: var(--color-text-dim);
+.site-nav a:hover::before,
+.site-nav a:focus-visible::before,
+.site-nav a[aria-current="page"]::before {
+  background: var(--color-signal);
+}
+
+/* 读屏器专用：眼睛看不到，但读屏器照常能读。每页的 h1 用它 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);              /* 把它裁成看不见 */
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ===== 卡片墙上方的工具栏：一键全部翻面 ===== */
@@ -239,6 +220,19 @@ main,
   aspect-ratio: var(--cover-ratio);    /* 高度按比例自动算 */
   object-fit: cover;                   /* 图片比例不对时裁掉多余部分，不会被压扁 */
   outline: 2px solid var(--color-ink); /* 封面也描一圈墨线 */
+}
+
+/* 还没有封面图时的占位：一块淡蓝色，中间写 COVER，字体和导航一样 */
+.card-cover-placeholder {
+  display: grid;
+  place-items: center;                 /* 文字放在正中间 */
+  background: var(--color-shadow);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 
 /* 存档编号：用计数器自动生成 SLOT 01、SLOT 02……，不用在 HTML 里一张张手写。
@@ -387,6 +381,10 @@ button:focus-visible {
   color: var(--color-accent);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.prose h2:first-child {
+  margin-top: 0;                       /* 第一个小标题紧贴页眉下面，不用再空一大块 */
 }
 
 .prose p,

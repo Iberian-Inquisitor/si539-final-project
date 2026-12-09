@@ -14,29 +14,24 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- 页眉：全站共用，左边站名，右边导航。以后加新页面，每页都复制这一段 -->
+  <!-- 页眉：全站共用的导航，每页都复制这一段，只挪 aria-current 的位置。
+       aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把前面的小方块染红 -->
   <header class="site-header">
-    <!-- 站名也是链接，点它回首页 -->
-    <a class="site-name" href="index.html">Game Notes</a>
     <!-- nav = 导航区；aria-label 给它起名，读屏器会念「Main, navigation」 -->
     <nav aria-label="Main">
       <ul class="site-nav">
-        <!-- aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把当前链接染色 -->
-        <li><a href="index.html" aria-current="page">Notes</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About Me</a></li>
         <li><a href="https://github.com/Iberian-Inquisitor/si539-final-project">GitHub</a></li>
+        <li><a href="index.html" aria-current="page">Game Notes</a></li>
       </ul>
     </nav>
   </header>
 
   <!-- 主要内容区：一页只有一个 main -->
   <main>
-    <!-- 本页标题区。放进 main 里面，这样页面上只有一个 banner（最上面的 site-header） -->
-    <header class="page-header">
-      <!-- 英文大标题 + 中文小标题。大写是 CSS 变的，这样读屏器不会把大写字母一个个拼读 -->
-      <h1 class="page-title">Game Notes <span class="page-title-sub" lang="zh">游戏笔记</span></h1>
-      <p class="page-lead">Indie games I played as a systems designer, and what I learned from them.</p>
-    </header>
+    <!-- 本页标题：眼睛看不到（visually-hidden），读屏器能读到。每页都要有一个 h1 当「书名」 -->
+    <h1 class="visually-hidden">Game Notes</h1>
 
     <!-- 工具栏：一键把所有卡片翻到策划视角，再按一次全部翻回来 -->
     <div class="wall-toolbar">
@@ -50,10 +45,8 @@
     <noscript><p>The game cards need JavaScript. Please turn it on to see them.</p></noscript>
   </main>
 
-  <!-- 页脚：全站共用，署名、AI 使用说明、链接 -->
+  <!-- 页脚：全站共用，只放链接 -->
   <footer class="site-footer">
-    <p>Made by Jiahuan Liang for SI 539, Fall 2026.</p>
-    <p>Code written with help from Claude (AI). I read, tested, and adjusted every part.</p>
     <p>
       <a href="https://github.com/Iberian-Inquisitor/si539-final-project">Source on GitHub</a>
       <!-- #top 是浏览器内置的：跳到页面最顶上，不用另外写 id -->

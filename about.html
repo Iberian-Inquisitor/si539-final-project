@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | Game Notes</title>
+  <title>About Me | Jiahuan Liang</title>
   <!-- 字体和样式表跟首页一模一样：两页共用一份 style.css，改一处两页一起变 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,24 +12,23 @@
   <!-- 这一页没有卡片，用不到 main.js，所以不加载 -->
 </head>
 <body>
-  <!-- 页眉：从首页复制过来，只改了 aria-current 的位置 -->
+  <!-- 页眉：全站共用的导航，每页都复制这一段，只挪 aria-current 的位置。
+       aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把前面的小方块染红 -->
   <header class="site-header">
-    <a class="site-name" href="index.html">Game Notes</a>
+    <!-- nav = 导航区；aria-label 给它起名，读屏器会念「Main, navigation」 -->
     <nav aria-label="Main">
       <ul class="site-nav">
-        <li><a href="index.html">Notes</a></li>
-        <!-- 现在在 About 页，所以 aria-current 挪到这里 -->
-        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html" aria-current="page">About Me</a></li>
         <li><a href="https://github.com/Iberian-Inquisitor/si539-final-project">GitHub</a></li>
+        <li><a href="index.html">Game Notes</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <header class="page-header">
-      <h1 class="page-title">About <span class="page-title-sub" lang="zh">关于</span></h1>
-      <p class="page-lead">Who is writing these notes, and how this site works.</p>
-    </header>
+    <!-- 本页标题：眼睛看不到（visually-hidden），读屏器能读到。每页都要有一个 h1 当「书名」 -->
+    <h1 class="visually-hidden">About Me</h1>
 
     <!-- prose = 一栏文字，CSS 限制了它的宽度，一行不会太长 -->
     <div class="prose">
@@ -52,16 +51,15 @@
         <li>The flip is a CSS 3D transform. JavaScript only switches a class and keeps the button state in sync for screen readers.</li>
         <li>Colors are checked against WCAG contrast guidelines, and the site works with a keyboard alone.</li>
       </ul>
-      <p>The code was written with help from Claude (AI). I read, tested, and adjusted every part. The full source is on <a href="https://github.com/Iberian-Inquisitor/si539-final-project">GitHub</a>.</p>
+      <p>The full source is on <a href="https://github.com/Iberian-Inquisitor/si539-final-project">GitHub</a>.</p>
     </div>
   </main>
 
-  <!-- 页脚：和首页一样 -->
+  <!-- 页脚：全站共用，只放链接 -->
   <footer class="site-footer">
-    <p>Made by Jiahuan Liang for SI 539, Fall 2026.</p>
-    <p>Code written with help from Claude (AI). I read, tested, and adjusted every part.</p>
     <p>
       <a href="https://github.com/Iberian-Inquisitor/si539-final-project">Source on GitHub</a>
+      <!-- #top 是浏览器内置的：跳到页面最顶上，不用另外写 id -->
       · <a href="#top">Back to top</a>
     </p>
   </footer>
