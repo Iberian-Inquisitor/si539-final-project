@@ -1,10 +1,3 @@
-// 游戏数据：卡片墙上的每一张卡片都从这里来。
-// 想加一个游戏：复制一组 { … }，改里面的文字，别忘了两组之间的逗号。
-// 封面图放进 images/covers/，尺寸 300×450（2:3），再把路径写进 cover。
-// 想调换顺序：把整组 { … } 剪切到别的位置。卡片的样子（HTML 结构）在 main.js 的 cardHTML 里，不用动。
-
-// [ ] = 数组：一串排好队的东西，这里是 8 个游戏
-// { } = 对象：一个游戏的资料卡，「名字: 值」一对一对地写
 const games = [
   {
     title: "Inscryption",
@@ -20,7 +13,7 @@ const games = [
   {
     title: "Probably Stolen",
     cover: "images/covers/probably-stolen.jpg",
-    tags: "Indie · TBD",
+    tags: "Business Simulation",
     hook: "A short game that stayed in my head long after I closed it.",
     notes: [
       "Placeholder: system observation.",

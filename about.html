@@ -4,18 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Me | Jiahuan Liang</title>
-  <!-- 字体和样式表跟首页一模一样：两页共用一份 style.css，改一处两页一起变 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <!-- 这一页没有卡片，用不到 main.js，所以不加载 -->
 </head>
 <body>
-  <!-- 页眉：全站共用的导航，每页都复制这一段，只挪 aria-current 的位置。
-       aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把前面的小方块染红 -->
   <header class="site-header">
-    <!-- nav = 导航区；aria-label 给它起名，读屏器会念「Main, navigation」 -->
     <nav aria-label="Main">
       <ul class="site-nav">
         <li><a href="portfolio.html">Portfolio</a></li>
@@ -27,15 +22,18 @@
   </header>
 
   <main>
-    <!-- 本页标题：左边红色色带 + 大写粗体。大写是 CSS 变的，HTML 里正常写，读屏器不会一个字母一个字母地念 -->
     <h1 class="page-title">About</h1>
 
-    <!-- prose = 一栏文字，CSS 限制了它的宽度，一行不会太长 -->
     <div class="prose">
-      <!-- 草稿：这一段请换成你自己的介绍 -->
       <h2>About me</h2>
       <p>Hi, I'm Jiahuan Liang, a student at the University of Michigan School of Information. I play indie games the way a systems designer does: I enjoy them first, then go back and ask how the rules made me feel that way.</p>
-
+      <h2>Words for the instructors</h2>
+      <p>Hi there! Glad you read this! So far the site is far from being finished so I'd Like to write some thoughts here on building this site
+        I walked in knowing nothing with coding, so js was the hardest part, but now I'm gradually getting the hang of it, making those flipping note cards and generating different cards from the same template. Fantastic!
+        HTML,CSS, Grid, Flex, JS, I would remember these all along the way I learned them.
+        I'm excited to continue improving it and learning more about web development along the way.
+        Thank you, GSIs, Jackie, Michael and our GSI teacher during week 12 and 13! Thank you for the teaching and discussion works!
+      </p>
       <h2>How to read a card</h2>
       <p>Every card has two sides.</p>
       <ul>
@@ -55,11 +53,9 @@
     </div>
   </main>
 
-  <!-- 页脚：全站共用，只放链接 -->
   <footer class="site-footer">
     <p>
       <a href="https://github.com/Iberian-Inquisitor/si539-final-project">Source on GitHub</a>
-      <!-- #top 是浏览器内置的：跳到页面最顶上，不用另外写 id -->
       · <a href="#top">Back to top</a>
     </p>
   </footer>

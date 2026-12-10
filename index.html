@@ -4,20 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Game Notes | Jiahuan Liang</title>
-  <!-- Google Fonts：标题和正文都用 Lexend（为易读设计的几何无衬线体），小屏幕标签用等宽的 JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <!-- 两个脚本按顺序执行：先读数据 games.js，再跑用数据生成卡片的 main.js -->
   <script src="js/games.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- 页眉：全站共用的导航，每页都复制这一段，只挪 aria-current 的位置。
-       aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把前面的小方块染红 -->
   <header class="site-header">
-    <!-- nav = 导航区；aria-label 给它起名，读屏器会念「Main, navigation」 -->
     <nav aria-label="Main">
       <ul class="site-nav">
         <li><a href="portfolio.html">Portfolio</a></li>
@@ -28,29 +23,20 @@
     </nav>
   </header>
 
-  <!-- 主要内容区：一页只有一个 main -->
   <main>
-    <!-- 本页标题：左边红色色带 + 大写粗体。大写是 CSS 变的，HTML 里正常写，读屏器不会一个字母一个字母地念 -->
-    <!-- page-title-static：这个大标题固定墨色，不做扫色 -->
     <h1 class="page-title page-title-static">Game Notes</h1>
 
-    <!-- 工具栏：一键把所有卡片翻到策划视角，再按一次全部翻回来 -->
     <div class="wall-toolbar">
       <button class="flip-all-button" type="button" aria-pressed="false">Flip all cards</button>
     </div>
 
-    <!-- 卡片墙：ul 是一组同类的东西，每个 li 装一张卡片。
-         这里故意是空的：卡片由 main.js 根据 games.js 里的数据生成，再放进来 -->
     <ul class="game-list"></ul>
-    <!-- noscript：只有浏览器关掉了 JavaScript 才会显示 -->
     <noscript><p>The game cards need JavaScript. Please turn it on to see them.</p></noscript>
   </main>
 
-  <!-- 页脚：全站共用，只放链接 -->
   <footer class="site-footer">
     <p>
       <a href="https://github.com/Iberian-Inquisitor/si539-final-project">Source on GitHub</a>
-      <!-- #top 是浏览器内置的：跳到页面最顶上，不用另外写 id -->
       · <a href="#top">Back to top</a>
     </p>
   </footer>

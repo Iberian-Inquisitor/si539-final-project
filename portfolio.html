@@ -4,17 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio | Jiahuan Liang</title>
-  <!-- 字体和样式表跟其他页一模一样：所有页面共用一份 style.css -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- 页眉：全站共用的导航，每页都复制这一段，只挪 aria-current 的位置。
-       aria-current="page" 标出「你现在就在这一页」，CSS 也靠它把前面的小方块染红 -->
   <header class="site-header">
-    <!-- nav = 导航区；aria-label 给它起名，读屏器会念「Main, navigation」 -->
     <nav aria-label="Main">
       <ul class="site-nav">
         <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
@@ -26,10 +22,8 @@
   </header>
 
   <main>
-    <!-- 本页标题：左边红色色带 + 大写粗体。大写是 CSS 变的，HTML 里正常写，读屏器不会一个字母一个字母地念 -->
     <h1 class="page-title">Portfolio</h1>
 
-    <!-- 草稿：作品集还没做，先放一段说明。以后在这里加项目卡片 -->
     <div class="prose">
       <h2>Case studies in progress</h2>
       <p>This page will collect my UX research and design work, starting with my SI 500 team project.</p>
@@ -37,11 +31,9 @@
     </div>
   </main>
 
-  <!-- 页脚：全站共用，只放链接 -->
   <footer class="site-footer">
     <p>
       <a href="https://github.com/Iberian-Inquisitor/si539-final-project">Source on GitHub</a>
-      <!-- #top 是浏览器内置的：跳到页面最顶上，不用另外写 id -->
       · <a href="#top">Back to top</a>
     </p>
   </footer>
