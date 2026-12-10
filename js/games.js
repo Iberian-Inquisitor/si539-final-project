@@ -25,7 +25,7 @@ const games = [
     title: "Citizen Sleeper",
     cover: "images/covers/citizen-sleeper.jpg",
     tags: "RPG · Narrative",
-    hook: "Every morning I rolled my dice and decided what kind of person I could afford to be that day.",
+    hook: "I got used to waking up every circulation. I rolled my dice and decided what kind of person I could afford to be that day.",
     notes: [
       "Each day's dice are the action budget, and a worse body condition means worse dice.",
       "Progress clocks show every deadline on screen, so the pressure is always readable."
@@ -39,7 +39,7 @@ const games = [
     hook: "The best writing I have played; my own skills argued with me, and I loved losing those arguments.",
     notes: [
       "Skills speak as characters, so stats become voices in the dialogue.",
-      "Failed checks open new scenes instead of ending them."
+      "Failed checks open new scenes instead of ending them, and I like it."
     ],
     steal: "Make failure a content path, not a dead end."
   },
@@ -47,7 +47,7 @@ const games = [
     title: "R.E.P.O.",
     cover: "images/covers/repo.jpg",
     tags: "Co-op · Horror",
-    hook: "Pure co-op chaos: carrying one fragile vase down a hallway was scarier than any monster.",
+    hook: "Pure co-op chaos that felt best with my friends: carrying one fragile vase down a hallway was scarier than any monster.",
     notes: [
       "Physics-based carrying turns every loot run into a team negotiation.",
       "Items lose value when they hit something, so moving carefully is the tension."
@@ -58,7 +58,7 @@ const games = [
     title: "Zero Parades",
     cover: "images/covers/zero-parades.jpg",
     tags: "RPG · Espionage",
-    hook: "A spy story where every conversation felt like a test I could quietly fail.",
+    hook: "Love their UI design and Storyline.",
     notes: [
       "Placeholder: system observation.",
       "Placeholder: system observation."
@@ -69,7 +69,7 @@ const games = [
     title: "Fortune 499",
     cover: "images/covers/fortune-499.jpg",
     tags: "Card Game · Storytelling",
-    hook: "A game that turned luck into something I wanted to plan around.",
+    hook: "Concise, funny roguelike experience.",
     notes: [
       "Placeholder: system observation.",
       "Placeholder: system observation."
@@ -80,7 +80,7 @@ const games = [
     title: "The Red Strings Club",
     cover: "images/covers/red-strings-club.jpg",
     tags: "Narrative · Simulation",
-    hook: "I mixed drinks to change people's moods, then had to live with what they told me.",
+    hook: "I love the idea to mix drinks to change people's moods, then had to live with what they told me.",
     notes: [
       "Mixing a drink sets the customer's mood, which changes what they are willing to say.",
       "Choices are framed as ethical debates instead of good or evil."
