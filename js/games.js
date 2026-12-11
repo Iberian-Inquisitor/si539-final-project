@@ -8,7 +8,7 @@ const games = [
       "Sacrificing cards to play stronger ones makes every card both a cost and a resource.",
       "The game breaks its own frame between acts, so learning the rules is part of the story."
     ],
-    steal: "Use the rules themselves to tell the story."
+    learn: "Use the rules themselves to tell the story."
   },
   {
     title: "Probably Stolen",
@@ -16,10 +16,10 @@ const games = [
     tags: "Business Simulation",
     hook: "A short game that stayed in my head long after I closed it.",
     notes: [
-      "Placeholder: system observation.",
-      "Placeholder: system observation."
+      "The grid backpack system is a really good design for players who love to sort things.",
+      "The game rewards this behavior very well."
     ],
-    steal: "placeholder."
+    learn: "Reward the small habits players already enjoy."
   },
   {
     title: "Citizen Sleeper",
@@ -30,7 +30,7 @@ const games = [
       "Each day's dice are the action budget, and a worse body condition means worse dice.",
       "Progress clocks show every deadline on screen, so the pressure is always readable."
     ],
-    steal: "Show time pressure as clocks the player can watch fill up."
+    learn: "Show time pressure as clocks the player can watch fill up."
   },
   {
     title: "Disco Elysium",
@@ -41,7 +41,7 @@ const games = [
       "Skills speak as characters, so stats become voices in the dialogue.",
       "Failed checks open new scenes instead of ending them, and I like it."
     ],
-    steal: "Make failure a content path, not a dead end."
+    learn: "Make failure a content path, not a dead end."
   },
   {
     title: "R.E.P.O.",
@@ -52,7 +52,7 @@ const games = [
       "Physics-based carrying turns every loot run into a team negotiation.",
       "Items lose value when they hit something, so moving carefully is the tension."
     ],
-    steal: "Put value at risk during the trip, not only at the destination."
+    learn: "Put value at risk during the trip, not only at the destination."
   },
   {
     title: "Zero Parades",
@@ -60,10 +60,9 @@ const games = [
     tags: "RPG · Espionage",
     hook: "Love their UI design and Storyline.",
     notes: [
-      "Placeholder: system observation.",
-      "Placeholder: system observation."
+      "I have been learning from its UI/UX design portfolio."
     ],
-    steal: "placeholder."
+    learn: "The way its UI/UX is designed and presented."
   },
   {
     title: "Fortune 499",
@@ -71,10 +70,9 @@ const games = [
     tags: "Card Game · Storytelling",
     hook: "Concise, funny roguelike experience.",
     notes: [
-      "Placeholder: system observation.",
-      "Placeholder: system observation."
+      "The concise battle and deck-building system shows how small a deckbuilding experience can be while still running well."
     ],
-    steal: "placeholder."
+    learn: "Keep a deckbuilder small and still make it work."
   },
   {
     title: "The Red Strings Club",
@@ -85,6 +83,6 @@ const games = [
       "Mixing a drink sets the customer's mood, which changes what they are willing to say.",
       "Choices are framed as ethical debates instead of good or evil."
     ],
-    steal: "Let a crafting action change the tone of a conversation."
+    learn: "Let a crafting action change the tone of a conversation."
   }
 ];

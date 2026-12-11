@@ -116,6 +116,12 @@ main,
   text-transform: uppercase;
 }
 
+.page-intro {
+  max-width: 42rem;
+  margin: -1rem 0 2rem;
+  color: var(--color-text-dim);
+}
+
 .wall-toolbar {
   margin-bottom: 1.5rem;
 }

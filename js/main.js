@@ -18,7 +18,7 @@ function cardHTML(game) {
           <div class="card-back" inert>
             <h3>Designer notes</h3>
             <ul>${notesHTML}</ul>
-            <p><strong>What I'd steal:</strong> ${game.steal}</p>
+            <p><strong>What I'd learn:</strong> ${game.learn}</p>
           </div>
         </div>
         <button class="flip-button" type="button" aria-pressed="false" aria-label="Designer notes: ${game.title}">Designer notes</button>
